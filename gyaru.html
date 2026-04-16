@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>갸루(ギャル) 캐릭터 디자인 지침서</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+ 
+    :root {
+      --pink:    #f472b6;
+      --pink-lt: #fce7f3;
+      --pink-md: #fbcfe8;
+      --rose:    #fb7185;
+      --gold:    #d4a847;
+      --cream:   #fff9f5;
+      --white:   #ffffff;
+      --gray:    #6b7280;
+      --dark:    #1f1235;
+      --purple:  #7c3aed;
+      --lavender:#ede9fe;
+    }
+ 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--cream);
+      color: #2d1b3d;
+      line-height: 1.8;
+    }
+ 
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #2d1b3d 0%, #7c3aed 50%, #ec4899 100%);
+      color: white;
+      text-align: center;
+      padding: 60px 20px 50px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦';
+      position: absolute;
+      top: 18px; left: 0; right: 0;
+      font-size: 10px;
+      letter-spacing: 6px;
+      opacity: 0.4;
+    }
+    header::after {
+      content: '✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦';
+      position: absolute;
+      bottom: 18px; left: 0; right: 0;
+      font-size: 10px;
+      letter-spacing: 6px;
+      opacity: 0.4;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 6vw, 56px);
+      font-weight: 700;
+      letter-spacing: 2px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    header .jp {
+      font-size: 18px;
+      opacity: 0.75;
+      letter-spacing: 6px;
+      margin-bottom: 16px;
+    }
+    header p {
+      font-size: 14px;
+      opacity: 0.65;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+ 
+    /* ── NAV ── */
+    nav {
+      background: var(--dark);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0 20px;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      overflow-x: auto;
+    }
+    nav a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      padding: 14px 16px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    nav a:hover {
+      color: var(--pink);
+      border-bottom-color: var(--pink);
+    }
+ 
+    /* ── LAYOUT ── */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+ 
+    /* ── SECTION TITLE ── */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 60px 0 28px;
+    }
+    .section-title .num {
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .section-title h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .section-title h2 span {
+      font-size: 13px;
+      color: var(--pink);
+      display: block;
+      font-weight: 400;
+      letter-spacing: 2px;
+      margin-bottom: 2px;
+    }
+ 
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--pink-md), transparent);
+      margin: 8px 0 24px;
+    }
+ 
+    /* ── CARDS ── */
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 16px rgba(236,72,153,0.07);
+      border: 1px solid #fce7f3;
+    }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--pink-lt);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 .icon {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+ 
+    /* ── GRID ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media(max-width:680px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+ 
+    /* ── TAG ── */
+    .tag {
+      display: inline-block;
+      background: var(--pink-lt);
+      color: #be185d;
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 3px 2px;
+    }
+    .tag.purple {
+      background: var(--lavender);
+      color: var(--purple);
+    }
+    .tag.gold {
+      background: #fef3c7;
+      color: #92400e;
+    }
+ 
+    /* ── TABLE ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    th {
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: white;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    th:first-child { border-radius: 8px 0 0 0; }
+    th:last-child  { border-radius: 0 8px 0 0; }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #fce7f3;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #fff9fb; }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { font-weight: 600; color: #be185d; white-space: nowrap; }
+ 
+    /* ── STYLE CARDS (계열별) ── */
+    .style-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      margin-bottom: 28px;
+      border: 1px solid #fce7f3;
+    }
+    .style-card-header {
+      padding: 22px 28px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .style-card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+    .style-card-header h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .style-card-header .jp-name {
+      font-size: 13px;
+      color: var(--gray);
+      letter-spacing: 2px;
+    }
+    .style-card-header .keyword {
+      margin-top: 8px;
+    }
+    .style-card-body {
+      padding: 0 28px 24px;
+    }
+    .style-card-body table td:first-child { width: 90px; }
+ 
+    .style-card-refs {
+      background: #fdf4ff;
+      border-top: 1px solid #fce7f3;
+      padding: 14px 28px;
+    }
+    .style-card-refs p {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .style-card-refs a {
+      display: inline-block;
+      font-size: 12px;
+      color: #7c3aed;
+      text-decoration: none;
+      background: white;
+      border: 1px solid #e9d5ff;
+      border-radius: 6px;
+      padding: 4px 10px;
+      margin: 3px 4px 3px 0;
+      transition: all 0.2s;
+    }
+    .style-card-refs a:hover {
+      background: var(--purple);
+      color: white;
+      border-color: var(--purple);
+    }
+ 
+    /* 계열 컬러 */
+    .c-kogal    { background: linear-gradient(135deg,#f59e0b,#fbbf24); }
+    .c-yamamba  { background: linear-gradient(135deg,#1f2937,#4b5563); }
+    .c-hime     { background: linear-gradient(135deg,#ec4899,#f9a8d4); }
+    .c-onee     { background: linear-gradient(135deg,#92400e,#d97706); }
+    .c-shiro    { background: linear-gradient(135deg,#7c3aed,#c084fc); }
+    .c-gyaruo   { background: linear-gradient(135deg,#1e40af,#3b82f6); }
+ 
+    /* ── SHIRO SECTION ── */
+    .shiro-hero {
+      background: linear-gradient(135deg, #2d1b3d 0%, #5b21b6 40%, #9333ea 70%, #ec4899 100%);
+      border-radius: 20px;
+      padding: 40px 36px;
+      color: white;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .shiro-hero::before {
+      content: '白 白 白 白 白 白 白 白 白 白 白 白 白 白 白 白 白 白 白 白';
+      position: absolute;
+      bottom: 14px; right: 20px;
+      font-size: 11px;
+      opacity: 0.12;
+      letter-spacing: 8px;
+    }
+    .shiro-hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .shiro-hero p {
+      font-size: 15px;
+      opacity: 0.85;
+      max-width: 600px;
+      line-height: 1.7;
+    }
+ 
+    .gen-timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media(max-width:680px) { .gen-timeline { grid-template-columns: 1fr; } }
+    .gen-card {
+      background: white;
+      border-radius: 16px;
+      padding: 22px;
+      border: 1px solid #fce7f3;
+      position: relative;
+    }
+    .gen-card .gen-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--pink);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .gen-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+    .gen-card .era {
+      font-size: 12px;
+      color: var(--gray);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #fce7f3;
+    }
+    .gen-card ul {
+      list-style: none;
+      font-size: 13px;
+      color: #374151;
+    }
+    .gen-card ul li {
+      padding: 3px 0;
+      padding-left: 16px;
+      position: relative;
+    }
+    .gen-card ul li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--pink);
+      font-size: 10px;
+      top: 5px;
+    }
+ 
+    /* ── MAKEUP DETAIL ── */
+    .makeup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media(max-width:680px) { .makeup-grid { grid-template-columns: 1fr; } }
+    .makeup-item {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid #fce7f3;
+    }
+    .makeup-item .m-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--pink);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .makeup-item h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+    .makeup-item p, .makeup-item li {
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.7;
+    }
+    .makeup-item ul { list-style: none; }
+    .makeup-item ul li { padding: 2px 0 2px 14px; position: relative; }
+    .makeup-item ul li::before {
+      content: '◆';
+      position: absolute;
+      left: 0;
+      color: var(--pink);
+      font-size: 8px;
+      top: 6px;
+    }
+    .makeup-full {
+      grid-column: 1 / -1;
+    }
+ 
+    /* ── COMPARISON TABLE ── */
+    .compare-table th { text-align: center; }
+    .compare-table td { text-align: center; }
+    .compare-table td:first-child { text-align: left; }
+    .star { color: #ec4899; }
+ 
+    /* ── CHECKLIST ── */
+    .checklist {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media(max-width:680px) { .checklist { grid-template-columns: 1fr; } }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: white;
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid #fce7f3;
+      font-size: 14px;
+    }
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--pink-md);
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+ 
+    /* ── REF LINKS ── */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media(max-width:680px) { .ref-grid { grid-template-columns: 1fr; } }
+    .ref-category {
+      background: white;
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid #fce7f3;
+    }
+    .ref-category h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--purple);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--lavender);
+    }
+    .ref-category a {
+      display: block;
+      font-size: 13px;
+      color: #4b5563;
+      text-decoration: none;
+      padding: 5px 0;
+      border-bottom: 1px dashed #f3f4f6;
+      transition: color 0.2s;
+    }
+    .ref-category a:last-child { border-bottom: none; }
+    .ref-category a:hover { color: var(--pink); }
+    .ref-category a::before {
+      content: '→ ';
+      color: var(--pink);
+      font-weight: 700;
+    }
+ 
+    /* ── ILLUST REFERENCE SECTION ── */
+    .illust-intro {
+      background: linear-gradient(135deg, #1a0533 0%, #3b0764 40%, #7c3aed 80%, #ec4899 100%);
+      border-radius: 20px;
+      padding: 36px;
+      color: white;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .illust-intro::before {
+      content: '🎨 ✏️ 🖌️ 🎨 ✏️ 🖌️ 🎨 ✏️ 🖌️ 🎨 ✏️ 🖌️';
+      position: absolute;
+      bottom: 14px; right: 20px;
+      font-size: 13px;
+      opacity: 0.15;
+      letter-spacing: 4px;
+    }
+    .illust-intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .illust-intro p {
+      font-size: 14px;
+      opacity: 0.85;
+      line-height: 1.7;
+      max-width: 620px;
+    }
+ 
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    @media(max-width:680px) { .platform-grid { grid-template-columns: 1fr; } }
+ 
+    .platform-card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #fce7f3;
+      box-shadow: 0 4px 16px rgba(124,58,237,0.07);
+    }
+    .platform-card-header {
+      padding: 20px 20px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .platform-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .platform-card-header h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .platform-card-header p {
+      font-size: 11px;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+    .platform-card-body {
+      padding: 0 20px 18px;
+    }
+    .platform-card-body a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #4b5563;
+      text-decoration: none;
+      padding: 7px 0;
+      border-bottom: 1px dashed #f3f4f6;
+      transition: color 0.2s;
+    }
+    .platform-card-body a:last-child { border-bottom: none; }
+    .platform-card-body a:hover { color: var(--purple); }
+    .platform-card-body a::before {
+      content: '→';
+      color: var(--pink);
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .platform-card-footer {
+      background: var(--lavender);
+      padding: 10px 20px;
+      font-size: 11px;
+      color: var(--purple);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+ 
+    /* 플랫폼 컬러 */
+    .p-pinterest { background: linear-gradient(135deg, #e60023, #ff6584); }
+    .p-pixiv     { background: linear-gradient(135deg, #0096fa, #3dabf5); }
+    .p-lemon8    { background: linear-gradient(135deg, #f59e0b, #fcd34d); }
+    .p-tiktok    { background: linear-gradient(135deg, #010101, #ff0050); }
+    .p-twitter   { background: linear-gradient(135deg, #1da1f2, #7ec8e3); }
+    .p-general   { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+ 
+    .illust-tips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 0;
+    }
+    @media(max-width:680px) { .illust-tips { grid-template-columns: 1fr; } }
+    .tip-card {
+      background: white;
+      border-radius: 14px;
+      padding: 18px 20px;
+      border: 1px solid #fce7f3;
+    }
+    .tip-card .tip-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pink);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .tip-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .tip-card p {
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.7;
+    }
+ 
+    .search-tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .search-tag {
+      background: white;
+      border: 1.5px solid #e9d5ff;
+      color: var(--purple);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: default;
+    }
+    .search-tag.pink {
+      border-color: #fce7f3;
+      color: #be185d;
+      background: var(--pink-lt);
+    }
+    .search-tag.jp {
+      border-color: #d1fae5;
+      color: #065f46;
+      background: #ecfdf5;
+    }
+ 
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+    footer span { color: var(--pink); }
+ 
+    /* ── PROSE ── */
+    .prose {
+      font-size: 14px;
+      color: #4b5563;
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+    .prose strong { color: var(--dark); }
+ 
+    /* ── INFO BOX ── */
+    .info-box {
+      background: linear-gradient(135deg, var(--lavender), #fce7f3);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin: 16px 0;
+      border-left: 4px solid var(--purple);
+    }
+    .info-box p {
+      font-size: 14px;
+      color: #3730a3;
+      line-height: 1.7;
+    }
+    .info-box strong { color: #1e1b4b; }
+ 
+    /* ── GARU-GO SPEECH ── */
+    .galgo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media(max-width:680px) { .galgo-grid { grid-template-columns: 1fr 1fr; } }
+    .galgo-item {
+      background: white;
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid #fce7f3;
+      text-align: center;
+    }
+    .galgo-item .jp-word {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 4px;
+    }
+    .galgo-item .reading {
+      font-size: 11px;
+      color: var(--gray);
+      margin-bottom: 6px;
+    }
+    .galgo-item .meaning {
+      font-size: 12px;
+      color: #be185d;
+      font-weight: 600;
+    }
+ 
+  </style>
+</head>
+<body>
+ 
+<!-- HEADER -->
+<header>
+  <div class="badge">Character Design Guide</div>
+  <h1>갸루(ギャル) 캐릭터 디자인 지침서</h1>
+  <div class="jp">ギャル キャラクターデザイン 完全ガイド</div>
+  <p>1990년대 일본에서 탄생한 갸루 문화의 모든 것을 정리한 캐릭터 디자인 레퍼런스</p>
+</header>
+ 
+<!-- NAV -->
+<nav>
+  <a href="#identity">정체성</a>
+  <a href="#appearance">외형 특징</a>
+  <a href="#styles">계열별 분류</a>
+  <a href="#shiro">시로갸루 심층</a>
+  <a href="#galgo">말투</a>
+  <a href="#checklist">체크리스트</a>
+  <a href="#illust">일러스트 레퍼런스</a>
+  <a href="#refs">레퍼런스</a>
+</nav>
+ 
+<main>
+ 
+  <!-- ══════════════════════════════════ -->
+  <!-- 1. 갸루의 정체성 -->
+  <!-- ══════════════════════════════════ -->
+  <section id="identity">
+    <div class="section-title">
+      <div class="num">1</div>
+      <h2><span>What is GYARU?</span>갸루의 정체성과 기원</h2>
+    </div>
+    <div class="divider"></div>
+ 
+    <div class="card">
+      <p class="prose">
+        갸루(ギャル)는 <strong>1990년대 일본 시부야</strong>에서 탄생한 서브컬처·패션 무브먼트야.
+        영어 "gal"에서 유래한 명칭으로, 당시 기성 사회의 규범과 미의 기준을 거부하고
+        <strong>자기 자신만의 스타일을 강하게 표현하는 태도</strong>가 핵심이야.
+        태닝, 탈색 헤어, 과장된 메이크업으로 대표되지만 단순한 외형 문화가 아닌
+        <strong>"내가 예쁘다"는 자기 긍정의 철학</strong>을 담고 있어.
+      </p>
+ 
+      <div class="info-box">
+        <p>
+          <strong>갸루의 본질적 마인드셋:</strong> 타인의 시선이나 사회적 기준에 흔들리지 않고
+          자신의 스타일·가치관을 끝까지 밀어붙이는 강한 자아. 외형이 달라도 이 마인드가 있으면 갸루.
+        </p>
+      </div>
+    </div>
+ 
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="icon">⭐</span> 핵심 성격 특성</h3>
+        <table>
+          <tr><td>자기 긍정감</td><td>타인 시선에 흔들리지 않는 강한 자아</td></tr>
+          <tr><td>직설적 표현</td><td>돌려 말하지 않고 솔직하게 표현</td></tr>
+          <tr><td>의리·우정</td><td>친구를 위해서라면 무엇이든 하는 타입</td></tr>
+          <tr><td>반전 매력</td><td>겉은 강렬하지만 속은 따뜻한 캐릭터성</td></tr>
+          <tr><td>트렌드 민감</td><td>패션·유행에 높은 관심과 지식</td></tr>
+          <tr><td>자유로운 태도</td><td>규칙·틀에 얽매이지 않는 반항적 에너지</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3><span class="icon">📅</span> 시대별 흐름 요약</h3>
+        <table>
+          <tr><td>1990년대</td><td>코갸루 탄생. 시부야 루즈삭스 문화</td></tr>
+          <tr><td>1998~2000</td><td>야만바·만바 전성기. 극단적 가구로</td></tr>
+          <tr><td>2000년대</td><td>시로갸루 등장. 아유·히메 갸루 분화</td></tr>
+          <tr><td>2010년대</td><td>아마갸루·카나얀 스타일. 갸루 침체기</td></tr>
+          <tr><td>2020년대~</td><td>레이와 갸루 부활. Y2K 리바이벌</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ══════════════════════════════════ -->
+  <!-- 2. 외형 특징 -->
+  <!-- ══════════════════════════════════ -->
+  <section id="appearance">
+    <div class="section-title">
+      <div class="num">2</div>
+      <h2><span>Visual Elements</span>공통 외형 특징</h2>
+    </div>
+    <div class="divider"></div>
+ 
+    <div class="grid-2">
+      <!-- 피부 -->
+      <div class="card">
+        <h3><span class="icon">🌙</span> 피부</h3>
+        <p class="prose">갸루의 가장 상징적 요소. 계열에 따라 완전히 갈려.</p>
+        <table>
+          <tr><td>흑갈색 피부</td><td>코갸루·야만바 계열. 얼굴은 흑색 파운데이션으로 커버</td></tr>
+          <tr><td>소맥 피부</td><td>적당히 태닝된 건강한 갈색. 코갸루 기본형</td></tr>
+          <tr><td>흰 피부</td><td>시로갸루·히메갸루. 미백(美白) 지향</td></tr>
+        </table>
+        <div style="margin-top:12px">
+          <span class="tag">팔꿈치·손등은 약간 더 진하게</span>
+          <span class="tag">손바닥은 밝게</span>
+        </div>
+      </div>
+ 
+      <!-- 헤어 -->
+      <div class="card">
+        <h3><span class="icon">✨</span> 헤어</h3>
+        <table>
+          <tr><td>색상</td><td>금발, 갈색, 밀크티, 핑크, 은색 — 탈색·염색 컬러</td></tr>
+          <tr><td>스타일</td><td>볼륨 웨이브·곱슬. 수지모리(スジ盛り) 기법</td></tr>
+          <tr><td>앞머리</td><td>옆으로 흘리거나 쭉 내린 형태</td></tr>
+          <tr><td>악세서리</td><td>리본·집게핀·꽃 장식 과적재</td></tr>
+        </table>
+      </div>
+    </div>
+ 
+    <!-- 눈·메이크업 -->
+    <div class="card">
+      <h3><span class="icon">👁</span> 눈 & 메이크업 — 가장 핵심 파트</h3>
+      <div class="grid-3">
+        <div>
+          <p style="font-size:13px;font-weight:700;color:#be185d;margin-bottom:8px;">아이라이너</p>
+          <p style="font-size:13px;color:#4b5563;">눈 위아래 모두 두꺼운 검정 아이라인. 하단 라인이 특히 두꺼워 눈을 세로로 크게 만들어줌</p>
+        </div>
+        <div>
+          <p style="font-size:13px;font-weight:700;color:#be185d;margin-bottom:8px;">속눈썹</p>
+          <p style="font-size:13px;color:#4b5563;">인조 속눈썹 필수. 위는 두껍고 풍성하게, 아래는 짧고 뾰족한 스파이크형 → 인형 눈 효과</p>
+        </div>
+        <div>
+          <p style="font-size:13px;font-weight:700;color:#be185d;margin-bottom:8px;">워터라인</p>
+          <p style="font-size:13px;color:#4b5563;">흰색 또는 누드 라이너. 눈이 세로로 더 커 보임. 갸루 눈 메이크의 핵심 비법</p>
+        </div>
+        <div>
+          <p style="font-size:13px;font-weight:700;color:#be185d;margin-bottom:8px;">써클렌즈</p>
+          <p style="font-size:13px;color:#4b5563;">홍채를 크게 보이게 하는 렌즈. 갈색·헤이즐·파란색·보라색 등 자연과 다른 컬러</p>
+        </div>
+        <div>
+          <p style="font-size:13px;font-weight:700;color:#be185d;margin-bottom:8px;">눈썹</p>
+          <p style="font-size:13px;color:#4b5563;">90~2000s: 가늘게 뽑거나 탈색한 연한 눈썹. 현대: 두꺼운 눈썹도 많음. 직선형 일자눈썹도 유행</p>
+        </div>
+        <div>
+          <p style="font-size:13px;font-weight:700;color:#be185d;margin-bottom:8px;">볼·입술</p>
+          <p style="font-size:13px;color:#4b5563;">볼 높은 곳에 핑크 블러셔. 글로시한 핑크베이지 립 + 오버라이닝으로 볼륨감</p>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- 소품 -->
+    <div class="card">
+      <h3><span class="icon">👜</span> 소품 & 액세서리</h3>
+      <div style="padding:4px 0;">
+        <span class="tag">데코덴 폰케이스</span>
+        <span class="tag">긴 스컬프처 네일 + 크리스탈</span>
+        <span class="tag">플랫폼·청키힐</span>
+        <span class="tag gold">명품 로고 가방</span>
+        <span class="tag">루즈삭스 / 니하이삭스</span>
+        <span class="tag purple">대형 골드 귀걸이</span>
+        <span class="tag">뱅글 과적재</span>
+        <span class="tag gold">하이비스커스 패턴 소품</span>
+        <span class="tag purple">크리스탈 헤어핀</span>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ══════════════════════════════════ -->
+  <!-- 3. 계열별 분류 -->
+  <!-- ══════════════════════════════════ -->
+  <section id="styles">
+    <div class="section-title">
+      <div class="num">3</div>
+      <h2><span>Substyles</span>계열별 스타일 분류</h2>
+    </div>
+    <div class="divider"></div>
+ 
+    <!-- 비교표 -->
+    <div class="card" style="overflow-x:auto;margin-bottom:28px;">
+      <h3><span class="icon">📊</span> 계열 한눈에 비교</h3>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>계열</th>
+            <th>피부</th>
+            <th>강도</th>
+            <th>분위기</th>
+            <th>시대</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>코갸루</td><td>소맥</td><td><span class="star">★★★</span>☆☆</td><td>발랄·반항</td><td>1990s</td></tr>
+          <tr><td>야만바/만바</td><td>흑갈색</td><td><span class="star">★★★★★</span></td><td>충격·극단</td><td>1998~2002</td></tr>
+          <tr><td>히메갸루</td><td>밝음</td><td><span class="star">★★★</span>☆☆</td><td>공주·러블리</td><td>2000s~2010s</td></tr>
+          <tr><td>오네갸루</td><td>자연</td><td><span class="star">★★</span>☆☆☆</td><td>세련·성숙</td><td>2000s~현재</td></tr>
+          <tr><td>시로갸루</td><td>흰색</td><td><span class="star">★★</span>☆☆☆</td><td>달콤·현대적</td><td>2000s~현재</td></tr>
+          <tr><td>갸루오</td><td>태닝</td><td><span class="star">★★★★</span>☆</td><td>강렬·남성적</td><td>2000s~2010s</td></tr>
+        </tbody>
+      </table>
+    </div>
+ 
+    <!-- 코갸루 -->
+    <div class="style-card">
+      <div class="style-card-header">
+        <div class="style-card-icon c-kogal">🎒</div>
+        <div>
+          <h3>코갸루 (コギャル)</h3>
+          <div class="jp-name">Ko-Gyaru · 고교생 갸루</div>
+          <div class="keyword">
+            <span class="tag">교복 개조</span>
+            <span class="tag">루즈삭스</span>
+            <span class="tag">반항적 에너지</span>
+          </div>
+        </div>
+      </div>
+      <div class="style-card-body">
+        <table>
+          <tr><td>피부</td><td>소맥색 (적당한 태닝)</td></tr>
+          <tr><td>눈</td><td>가느다란 눈썹 + 파란 아이섀도, 검정 아이라인</td></tr>
+          <tr><td>헤어</td><td>갈색/금색 롱 웨이브, 탈색</td></tr>
+          <tr><td>패션</td><td>교복 초미니 + 루즈삭스(100cm 이상) + 두꺼운 플랫폼 부츠</td></tr>
+          <tr><td>소품</td><td>소크터치, 명품 모조품 가방, 교복 재킷 변형</td></tr>
+          <tr><td>분위기</td><td>발랄, 반항적, 10대 에너지, 친구 의리 중시</td></tr>
+        </table>
+      </div>
+      <div class="style-card-refs">
+        <p>Reference Links</p>
+        <a href="https://galture.com/fashion/kogal.html" target="_blank">코갸루 제복 착장법</a>
+        <a href="https://galture.com/history/kogal-amurer.html" target="_blank">90년대 코갸루 역사</a>
+        <a href="https://qjweb.jp/feature/72436/" target="_blank">루즈삭스 재유행 분석</a>
+      </div>
+    </div>
+ 
+    <!-- 야만바/만바 -->
+    <div class="style-card">
+      <div class="style-card-header">
+        <div class="style-card-icon c-yamamba">🖤</div>
+        <div>
+          <h3>야만바/만바 (ヤマンバ/マンバ)</h3>
+          <div class="jp-name">Yamanba/Manba · 극단의 갸루</div>
+          <div class="keyword">
+            <span class="tag">흑갈색 피부</span>
+            <span class="tag">흰 눈 테두리</span>
+            <span class="tag">네온 컬러</span>
+          </div>
+        </div>
+      </div>
+      <div class="style-card-body">
+        <table>
+          <tr><td>피부</td><td>흑갈색 (얼굴은 흑색 파운데이션 사용). 야만바·만바 모두 고갱글로 수준</td></tr>
+          <tr><td>눈</td><td>야만바: 눈 위쪽만 흰색 / 만바: 눈 전체 흰색 테두리 + 흰 코 하이라이트</td></tr>
+          <tr><td>헤어</td><td>폭발적인 볼륨, 밝은 탈색, 왕 꽃 장식, 형광 컬러</td></tr>
+          <tr><td>패션</td><td>하이비스커스 꽃무늬, 네온 형광 컬러, 두꺼운 플랫폼 샌들, 워피스</td></tr>
+          <tr><td>소품</td><td>대형 아크릴 액세서리, 목걸이·팔찌 과적재, 휴대폰 스트랩</td></tr>
+          <tr><td>차이점</td><td>야만바 = 눈 위만 흰색 / 만바 = 눈 전체 흰 테두리 (더 과장됨)</td></tr>
+        </table>
+      </div>
+      <div class="style-card-refs">
+        <p>Reference Links</p>
+        <a href="https://galture.com/makeup/mamba.html" target="_blank">만바 메이크업 특징 (일러스트)</a>
+        <a href="https://galture.com/history/mamba.html" target="_blank">1998년 야만바 역사</a>
+        <a href="https://dic.pixiv.net/a/%E3%83%A4%E3%83%9E%E3%83%B3%E3%83%90" target="_blank">야만바 픽시브 백과</a>
+        <a href="https://artscape.jp/artword/5768/" target="_blank">가구로/야만바 미술 사전</a>
+      </div>
+    </div>
+ 
+    <!-- 히메갸루 -->
+    <div class="style-card">
+      <div class="style-card-header">
+        <div class="style-card-icon c-hime">👑</div>
+        <div>
+          <h3>히메갸루 (姫ギャル)</h3>
+          <div class="jp-name">Hime-Gyaru · 공주 갸루</div>
+          <div class="keyword">
+            <span class="tag">장미 모티브</span>
+            <span class="tag">레이스·프릴</span>
+            <span class="tag">핑크 & 화이트</span>
+          </div>
+        </div>
+      </div>
+      <div class="style-card-body">
+        <table>
+          <tr><td>피부</td><td>밝고 화사한 피부. 시로계열과 친화성 높음</td></tr>
+          <tr><td>눈</td><td>짙은 아이라인 + 풍성한 속눈썹. 눈을 최대한 크고 선명하게</td></tr>
+          <tr><td>헤어</td><td>수지모리 기법의 겹겹이 웨이브. 대형 리본·꽃 장식 + 펄 체인. 초볼륨</td></tr>
+          <tr><td>패션</td><td>핑크·흰색·베이지 위주. 장미 꽃무늬. 레이스·프릴·리본. 퍼 달린 코트</td></tr>
+          <tr><td>브랜드</td><td>Jesus Diamante, MA*RS, La Pafait, Princess Melody</td></tr>
+          <tr><td>분위기</td><td>화려하지만 여성스럽고 달콤. 캐릭터화하기 가장 무난한 계열</td></tr>
+        </table>
+      </div>
+      <div class="style-card-refs">
+        <p>Reference Links</p>
+        <a href="https://gyaru.online/blog/what-is-hime-gyaru/" target="_blank">히메갸루 완전 가이드</a>
+        <a href="https://galture.com/fashion/himegal.html" target="_blank">히메갸루 패션 아이템</a>
+        <a href="https://j-fashion.fandom.com/wiki/Hime_Gyaru" target="_blank">히메갸루 위키</a>
+        <a href="https://jp.pinterest.com/ga9362300116/%E5%A7%AB%E3%82%AE%E3%83%A3%E3%83%AB/" target="_blank">Pinterest 이미지 보드 (45장)</a>
+      </div>
+    </div>
+ 
+    <!-- 오네갸루 -->
+    <div class="style-card">
+      <div class="style-card-header">
+        <div class="style-card-icon c-onee">💎</div>
+        <div>
+          <h3>오네갸루 (お姉ギャル)</h3>
+          <div class="jp-name">Onee-Gyaru · 어른 갸루</div>
+          <div class="keyword">
+            <span class="tag">캣아이</span>
+            <span class="tag">명품 브랜드</span>
+            <span class="tag">세련·성숙</span>
+          </div>
+        </div>
+      </div>
+      <div class="style-card-body">
+        <table>
+          <tr><td>피부</td><td>적당한 태닝 또는 자연 피부. 극단적 태닝은 지양</td></tr>
+          <tr><td>눈</td><td>브라운 섀도 + 캣아이형 검정 아이라이너 + 속눈썹</td></tr>
+          <tr><td>눈썹</td><td>일자형 직선 눈썹 (일본 특유의 세련된 스타일)</td></tr>
+          <tr><td>헤어</td><td>세련된 웨이브. 브라운·흑발 계열. 볼륨 있지만 히메보다 절제됨</td></tr>
+          <tr><td>패션</td><td>슬림핏 고급 패션, 하이힐, 명품 백. 브라운·베이지 팔레트 위주</td></tr>
+          <tr><td>연령대</td><td>20대 중반~30대 초반. 코갸루에서 자연스럽게 진화한 스타일</td></tr>
+        </table>
+      </div>
+      <div class="style-card-refs">
+        <p>Reference Links</p>
+        <a href="https://kawaiivibe.com/blogs/kawaii/onee-gyaru-all-you-need-to-know" target="_blank">오네갸루 완전 가이드</a>
+        <a href="https://gyaru-109.fandom.com/wiki/Onee-Gyaru" target="_blank">오네갸루 갸루 위키</a>
+        <a href="https://www.pinterest.com/domricanstar/onee-gyaru/" target="_blank">Pinterest 이미지 보드</a>
+      </div>
+    </div>
+ 
+    <!-- 갸루오 -->
+    <div class="style-card">
+      <div class="style-card-header">
+        <div class="style-card-icon c-gyaruo">⚡</div>
+        <div>
+          <h3>갸루오 (ギャル男)</h3>
+          <div class="jp-name">Gyaruo · 남성 갸루</div>
+          <div class="keyword">
+            <span class="tag">수지모리 헤어</span>
+            <span class="tag">태닝</span>
+            <span class="tag">타이트핏</span>
+          </div>
+        </div>
+      </div>
+      <div class="style-card-body">
+        <table>
+          <tr><td>피부</td><td>짙은 인공 태닝 (필수는 아님, 스타일별 다름)</td></tr>
+          <tr><td>헤어</td><td>수지모리(スジ盛り) 기법 — 층층이 볼륨업, 탈색 브라운·금발</td></tr>
+          <tr><td>패션</td><td>타이트핏 실루엣, 블랙 계열, 애니멀 프린트, 바이커 부츠</td></tr>
+          <tr><td>액세서리</td><td>벨트·팔찌·선글라스 겹겹이 레이어링</td></tr>
+          <tr><td>서브스타일</td><td>오니이계(성숙), 밀리터리, 록, 바이커, 아메카지</td></tr>
+          <tr><td>문화</td><td>파라파라(パラパラ) 댄스, 파티 문화와 깊이 연관</td></tr>
+        </table>
+      </div>
+      <div class="style-card-refs">
+        <p>Reference Links</p>
+        <a href="https://j-fashion.fandom.com/wiki/Gyaruo" target="_blank">갸루오 패션 위키</a>
+        <a href="https://aesthetics.fandom.com/wiki/Gyaruo" target="_blank">갸루오 Aesthetics 위키</a>
+        <a href="https://blog.spacehey.com/entry?id=1770051" target="_blank">갸루오 101 크래시 코스</a>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ══════════════════════════════════ -->
+  <!-- 4. 시로갸루 심층 분석 -->
+  <!-- ══════════════════════════════════ -->
+  <section id="shiro">
+    <div class="section-title">
+      <div class="num">4</div>
+      <h2><span>Deep Dive</span>시로갸루 (白ギャル) 심층 분석</h2>
+    </div>
+    <div class="divider"></div>
+ 
+    <div class="shiro-hero">
+      <h2>白ギャル · Shiro Gyaru</h2>
+      <p>
+        갸루 문화의 모든 스타일을 따르되 <strong>태닝을 거부하고 오히려 미백(美白)을 추구하는 갸루</strong>.
+        단순히 피부가 흰 갸루를 뜻하는 게 아니라, 다른 서브스타일(히메, 오네 등)과도 조합 가능한
+        유연한 속성이야. 태닝 여부만 달라질 뿐 갸루 마인드와 메이크업은 동일하게 적용돼.
+      </p>
+    </div>
+ 
+    <!-- 3세대 타임라인 -->
+    <div class="card" style="margin-bottom:20px">
+      <h3><span class="icon">📜</span> 3세대 역사 흐름</h3>
+    </div>
+    <div class="gen-timeline">
+      <div class="gen-card">
+        <div class="gen-num">1st Generation</div>
+        <h4>아유 갸루</h4>
+        <div class="era">2000년대 초반 · 浜崎あゆみ 영향</div>
+        <ul>
+          <li>가수 하마사키 아유미가 촉발</li>
+          <li>흑갸루 시대에서 180도 반전</li>
+          <li>금발 숏/롱 헤어</li>
+          <li>레오파드 프린트 패션</li>
+          <li>베이지·누드 팔레트 메이크</li>
+          <li>글로시 립 + 파란 아이섀도</li>
+        </ul>
+      </div>
+      <div class="gen-card">
+        <div class="gen-num">2nd Generation</div>
+        <h4>아마갸루 / 카나얀</h4>
+        <div class="era">2010년대 초반 · 西野カナ 영향</div>
+        <ul>
+          <li>가수 니시노 카나 스타일 대유행</li>
+          <li>더 달콤하고 걸리시한 방향</li>
+          <li>플로럴 원피스 + 데님 셔츠</li>
+          <li>밀짚모자, 토끼귀 헤어밴드</li>
+          <li>글래디에이터 샌들</li>
+          <li>"강한 갸루" → "귀여운 갸루"</li>
+        </ul>
+      </div>
+      <div class="gen-card">
+        <div class="gen-num">3rd Generation</div>
+        <h4>레이와 갸루</h4>
+        <div class="era">2020년대 현재 · 令和ギャル</div>
+        <ul>
+          <li>"마인드가 갸루"가 본질</li>
+          <li>투명감·자연스러움 중시</li>
+          <li>두꺼운 메이크 지양</li>
+          <li>라테갸루(ラテギャル) 신조어 등장</li>
+          <li>Y2K 리바이벌 + 현대적 업데이트</li>
+          <li>오프숄더, 청키 플랫폼, 광택 소재</li>
+        </ul>
+      </div>
+    </div>
+ 
+    <!-- 메이크업 심층 -->
+    <div class="card" style="margin:20px 0 12px">
+      <h3><span class="icon">💄</span> 시로갸루 메이크업 완전 분석</h3>
+      <p class="prose" style="margin-top:8px">핵심 철학: <strong>"눈은 최대한 크고 선명하게, 피부는 최대한 밝고 투명하게"</strong></p>
+    </div>
+    <div class="makeup-grid">
+      <div class="makeup-item">
+        <div class="m-label">Base · 베이스</div>
+        <h4>피부 표현</h4>
+        <ul>
+          <li>미백 효과 파운데이션으로 균일하고 밝게</li>
+          <li>두꺼운 커버보다 윤기있는 촉촉한 피부 표현</li>
+          <li>T존·애플존에 하이라이터로 광채 추가</li>
+          <li>현대 시로갸루: 두꺼운 메이크 지양, 투명감 중시</li>
+        </ul>
+      </div>
+      <div class="makeup-item">
+        <div class="m-label">Eyes · 눈 (핵심)</div>
+        <h4>아이라인 & 아이섀도</h4>
+        <ul>
+          <li>눈 위아래 검정 아이라이너로 선명하게</li>
+          <li>워터라인: 흰색 또는 누드 라이너 (눈 세로 확대)</li>
+          <li>아이섀도: 베이지·핑크·샴페인 골드 등 밝은 펄</li>
+          <li>아유풍: 파란색 아이섀도가 시그니처</li>
+          <li>눈두덩·눈 아래 중앙에 펄 하이라이터</li>
+        </ul>
+      </div>
+      <div class="makeup-item">
+        <div class="m-label">Lashes · 속눈썹</div>
+        <h4>인조 속눈썹</h4>
+        <ul>
+          <li>풍성한 인조 속눈썹 거의 필수</li>
+          <li>위: 두껍고 볼륨감 있게</li>
+          <li>아래: 짧고 뾰족한 스파이크형</li>
+          <li>→ 인형처럼 크고 둥근 눈 효과</li>
+          <li>현대: 마스카라 위주로 자연스럽게도 OK</li>
+        </ul>
+      </div>
+      <div class="makeup-item">
+        <div class="m-label">Cheeks & Lips · 볼·입술</div>
+        <h4>블러셔 & 립</h4>
+        <ul>
+          <li>블러셔: 볼 높은 곳 또는 눈 바로 아래</li>
+          <li>컬러: 핑크·코랄 계열 → 어리고 생기있는 느낌</li>
+          <li>립: 누드 핑크 또는 핑크베이지</li>
+          <li>위에 글로스 겹침 → 촉촉하고 윤기있는 입술</li>
+          <li>살짝 오버라이닝으로 볼륨감 표현</li>
+        </ul>
+      </div>
+    </div>
+ 
+    <!-- 패션·헤어 -->
+    <div class="card" style="margin-top:20px">
+      <h3><span class="icon">👗</span> 시로갸루 패션 & 헤어 세대별 정리</h3>
+      <table>
+        <thead>
+          <tr><th>세대</th><th>헤어 컬러</th><th>헤어 스타일</th><th>패션 아이템</th><th>신발</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1세대 (아유)</td>
+            <td>금발, 밀크브라운</td>
+            <td>숏+롱, 직모/웨이브</td>
+            <td>레오파드 프린트, 미니스커트</td>
+            <td>롱부츠, 두꺼운 플랫폼</td>
+          </tr>
+          <tr>
+            <td>2세대 (카나얀)</td>
+            <td>연갈색, 밀크티</td>
+            <td>느슨한 웨이브, 밀짚모자 조합</td>
+            <td>플로럴 원피스 + 데님셔츠/베스트</td>
+            <td>글래디에이터 샌들, 웨스턴 부츠</td>
+          </tr>
+          <tr>
+            <td>3세대 (레이와)</td>
+            <td>플래티넘, 애쉬, 핑크베이지</td>
+            <td>자연스러운 웨이브, 포니테일</td>
+            <td>오프숄더, 시어소재, 데님 미니</td>
+            <td>청키 플랫폼, 루즈핏 부츠</td>
+          </tr>
+        </tbody>
+      </table>
+ 
+      <div style="margin-top:20px">
+        <p style="font-size:13px;font-weight:700;color:#be185d;margin-bottom:10px;">시로갸루 컬러 팔레트</p>
+        <span class="tag">화이트</span>
+        <span class="tag">베이지</span>
+        <span class="tag">밀크</span>
+        <span class="tag">파스텔 핑크</span>
+        <span class="tag">라이트 블루</span>
+        <span class="tag purple">샴페인 골드</span>
+        <span class="tag">크림</span>
+        <span class="tag purple">라벤더</span>
+        <p style="font-size:12px;color:#6b7280;margin-top:8px;">→ 전체적으로 연하고 밝은 톤온톤 조합</p>
+      </div>
+    </div>
+ 
+    <!-- 시로갸루 레퍼런스 -->
+    <div style="margin-top:20px">
+      <div class="style-card">
+        <div style="padding:22px 28px 18px;background:linear-gradient(135deg,#5b21b6,#9333ea,#ec4899);border-radius:20px 20px 0 0;">
+          <p style="color:rgba(255,255,255,0.7);font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:6px;">Shiro Gyaru</p>
+          <p style="color:white;font-size:18px;font-weight:700;">시로갸루 전용 레퍼런스 링크</p>
+        </div>
+        <div style="padding:20px 28px 24px;background:white;">
+          <div class="ref-grid">
+            <div class="ref-category">
+              <h4>역사·개요</h4>
+              <a href="https://gyaru-109.fandom.com/wiki/Shiro_Gyaru" target="_blank">시로갸루 위키 (The Gyaru Wiki)</a>
+              <a href="https://j-fashion.fandom.com/wiki/Shiro_Gyaru" target="_blank">시로갸루 위키 (Japanese Fashion Wikia)</a>
+              <a href="https://galture.com/history/ayu-gal.html" target="_blank">흑갸루 → 시로갸루 이행 역사</a>
+              <a href="https://kld-c.jp/blog/what-is-gal" target="_blank">갸루 연대별 역사 총정리</a>
+            </div>
+            <div class="ref-category">
+              <h4>메이크업</h4>
+              <a href="https://galture.com/makeup/ayu-gal.html" target="_blank">아유풍 시로갸루 메이크 (일러스트)</a>
+              <a href="https://nicesails.com/blogs/post/what-is-gyaru-makeup" target="_blank">갸루 메이크업 완전 가이드</a>
+              <a href="https://www.pinterest.com/pin/shiro-gyaru-make-tutorial--65020788364189371/" target="_blank">시로갸루 메이크 튜토리얼 (Pinterest)</a>
+              <a href="https://www.tiktok.com/discover/shiro-gyaru-makeup" target="_blank">TikTok 시로갸루 메이크업 모음</a>
+            </div>
+            <div class="ref-category">
+              <h4>패션·잡지</h4>
+              <a href="https://popteen.co.jp/media/77986/" target="_blank">Popteen 시로갸루 특징 기사</a>
+              <a href="https://gyaru-109.fandom.com/wiki/Egg_(Magazine)" target="_blank">갸루 대표 잡지 Egg 역사</a>
+              <a href="https://shoptery.com/blogs/j-fashion/gyaru-fashion-guide" target="_blank">갸루 패션 완전 가이드</a>
+            </div>
+            <div class="ref-category">
+              <h4>현대·레이와 트렌드</h4>
+              <a href="https://galture.com/history/reiwa-gal.html" target="_blank">레이와 갸루의 정의와 특징</a>
+              <a href="https://galture.com/fashion/reiwa-gal.html" target="_blank">레이와 갸루 최신 아이템</a>
+              <a href="https://ananweb.jp/categories/entertainment/41889" target="_blank">2025년 평성 갸루 리바이벌</a>
+              <a href="https://www.belle.ac.jp/archives/column/17427" target="_blank">레이와 갸루 6가지 특징</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ══════════════════════════════════ -->
+  <!-- 5. 갸루어 말투 -->
+  <!-- ══════════════════════════════════ -->
+  <section id="galgo">
+    <div class="section-title">
+      <div class="num">5</div>
+      <h2><span>Gyaru Language</span>갸루어 (ギャル語) 말투</h2>
+    </div>
+    <div class="divider"></div>
+ 
+    <div class="card">
+      <h3><span class="icon">💬</span> 캐릭터 대사에 활용할 갸루 말투</h3>
+      <p class="prose">갸루어는 일반 일본어를 단축·변형한 독특한 말투야. 대사에 섞으면 캐릭터성이 확 살아나.</p>
+      <div class="galgo-grid">
+        <div class="galgo-item">
+          <div class="jp-word">ウチ</div>
+          <div class="reading">우치</div>
+          <div class="meaning">나 자신 (1인칭)</div>
+        </div>
+        <div class="galgo-item">
+          <div class="jp-word">マジ</div>
+          <div class="reading">마지</div>
+          <div class="meaning">진짜로, 정말</div>
+        </div>
+        <div class="galgo-item">
+          <div class="jp-word">ヤバい</div>
+          <div class="reading">야바이</div>
+          <div class="meaning">대박, 미쳤다</div>
+        </div>
+        <div class="galgo-item">
+          <div class="jp-word">〜じゃん</div>
+          <div class="reading">~쟝</div>
+          <div class="meaning">~잖아 (어미)</div>
+        </div>
+        <div class="galgo-item">
+          <div class="jp-word">カワ</div>
+          <div class="reading">카와</div>
+          <div class="meaning">카와이(귀여워) 줄임</div>
+        </div>
+        <div class="galgo-item">
+          <div class="jp-word">テンアゲ</div>
+          <div class="reading">텐아게</div>
+          <div class="meaning">텐션 올라감, 신남</div>
+        </div>
+        <div class="galgo-item">
+          <div class="jp-word">ラブ</div>
+          <div class="reading">라부</div>
+          <div class="meaning">사랑해, 좋아</div>
+        </div>
+        <div class="galgo-item">
+          <div class="jp-word">ガチ</div>
+          <div class="reading">가치</div>
+          <div class="meaning">진심으로, 진짜</div>
+        </div>
+        <div class="galgo-item">
+          <div class="jp-word">エモい</div>
+          <div class="reading">에모이</div>
+          <div class="meaning">감성적, 애잔함</div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ══════════════════════════════════ -->
+  <!-- 6. 캐릭터 디자인 체크리스트 -->
+  <!-- ══════════════════════════════════ -->
+  <section id="checklist">
+    <div class="section-title">
+      <div class="num">6</div>
+      <h2><span>Design Checklist</span>캐릭터 디자인 체크리스트</h2>
+    </div>
+    <div class="divider"></div>
+ 
+    <div class="card" style="margin-bottom:20px">
+      <h3><span class="icon">📋</span> 공통 체크리스트</h3>
+      <div class="checklist" style="margin-top:8px">
+        <div class="check-item"><div class="check-box"></div>피부 방향 결정 (태닝 / 시로 / 소맥)</div>
+        <div class="check-item"><div class="check-box"></div>갸루 서브 스타일 선택</div>
+        <div class="check-item"><div class="check-box"></div>눈 메이크업 — 아이라인 위아래, 워터라인</div>
+        <div class="check-item"><div class="check-box"></div>속눈썹 볼륨 방향 (인조형 / 마스카라형)</div>
+        <div class="check-item"><div class="check-box"></div>써클렌즈 색상 및 크기 설정</div>
+        <div class="check-item"><div class="check-box"></div>헤어 색상 및 볼륨감 방향</div>
+        <div class="check-item"><div class="check-box"></div>네일아트 디테일 포함 여부</div>
+        <div class="check-item"><div class="check-box"></div>핵심 소품 1~2개 설정</div>
+        <div class="check-item"><div class="check-box"></div>성격 방향성 (발랄 / 우아 / 강렬)</div>
+        <div class="check-item"><div class="check-box"></div>컬러 팔레트 확정</div>
+      </div>
+    </div>
+ 
+    <div class="card">
+      <h3><span class="icon">⭐</span> 시로갸루 전용 체크리스트</h3>
+      <div class="checklist" style="margin-top:8px">
+        <div class="check-item"><div class="check-box"></div>피부: 새하얀 도자기 피부 + 볼·코끝 핑크빛</div>
+        <div class="check-item"><div class="check-box"></div>눈: 검정 아이라인 상하 + 흰 워터라인</div>
+        <div class="check-item"><div class="check-box"></div>아이섀도: 베이지·핑크·샴페인 골드 펄</div>
+        <div class="check-item"><div class="check-box"></div>속눈썹: 위는 두껍게, 아래는 뾰족하게</div>
+        <div class="check-item"><div class="check-box"></div>립: 글로시한 핑크베이지, 촉촉한 느낌</div>
+        <div class="check-item"><div class="check-box"></div>헤어: 금발~밀크브라운, 느슨한 웨이브</div>
+        <div class="check-item"><div class="check-box"></div>의상 컬러: 흰색·베이지·파스텔 핑크 위주</div>
+        <div class="check-item"><div class="check-box"></div>세대 방향: 아유갸루 vs 레이와갸루 확정</div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ══════════════════════════════════ -->
+  <!-- 7. 일러스트·캐릭터 디자인 레퍼런스 -->
+  <!-- ══════════════════════════════════ -->
+  <section id="illust">
+    <div class="section-title">
+      <div class="num">7</div>
+      <h2><span>Illustration & Character Design</span>일러스트 · 캐릭터 디자인 레퍼런스</h2>
+    </div>
+    <div class="divider"></div>
+ 
+    <div class="illust-intro">
+      <h2>🎨 Visual Reference Hub</h2>
+      <p>
+        실제 갸루 사진 레퍼런스와 달리, <strong>일러스트·캐릭터 디자인 레퍼런스</strong>는
+        어떻게 갸루의 특징을 그림으로 해석하고 표현하는지에 대한 힌트를 줘.
+        포즈, 눈 형태, 메이크업 표현법, 의상 실루엣까지 — 캐릭터화에 직접 참고할 수 있는 자료들을 계열별로 정리했어.
+      </p>
+    </div>
+ 
+    <!-- ── 플랫폼별 레퍼런스 ── -->
+    <div class="card" style="margin-bottom:16px">
+      <h3><span class="icon">📌</span> Pinterest — 갸루 일러스트 보드 모음</h3>
+      <p class="prose" style="margin:8px 0 14px">가장 방대한 갸루 일러스트 큐레이션. 아래 보드들은 수십~수백 장의 이미지가 모여 있어.</p>
+    </div>
+    <div class="platform-grid">
+ 
+      <div class="platform-card">
+        <div class="platform-card-header">
+          <div class="platform-icon p-pinterest">📌</div>
+          <div>
+            <h4>캐릭터 디자인</h4>
+            <p>Character Design Boards</p>
+          </div>
+        </div>
+        <div class="platform-card-body">
+          <a href="https://www.pinterest.com/ideas/gyaru-character-design/903760800068/" target="_blank">Gyaru Character Design 아이디어 모음</a>
+          <a href="https://www.pinterest.com/ideas/gyaru-oc/896120361408/" target="_blank">Gyaru OC (오리지널 캐릭터) 모음</a>
+          <a href="https://jp.pinterest.com/euaskeu1511/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%87%E3%82%B6-%E3%82%AE%E3%83%A3%E3%83%AB/" target="_blank">キャラデザ ギャル (JP 보드)</a>
+          <a href="https://www.pinterest.com/eileenvbp/gyaru/" target="_blank">Gyaru 종합 보드 900+ 핀</a>
+        </div>
+        <div class="platform-card-footer">📐 캐릭터 설정·의상 디자인에 최적</div>
+      </div>
+ 
+      <div class="platform-card">
+        <div class="platform-card-header">
+          <div class="platform-icon p-pinterest">🎨</div>
+          <div>
+            <h4>팬아트 · 일러스트</h4>
+            <p>Fanart & Illustration</p>
+          </div>
+        </div>
+        <div class="platform-card-body">
+          <a href="https://www.pinterest.com/ideas/gyaru-fanart/961220909297/" target="_blank">Gyaru Fanart 아이디어 모음</a>
+          <a href="https://www.pinterest.com/ananasupreme/gyaru-art/" target="_blank">Gyaru Art 30개 핀 보드</a>
+          <a href="https://www.pinterest.com/ideas/gyaru-art/956072511841/" target="_blank">Gyaru Art 종합 아이디어</a>
+          <a href="https://www.pinterest.com/ideas/gyaru-fanart-pfp/914999634690/" target="_blank">Gyaru Fanart PFP (프로필용)</a>
+          <a href="https://jp.pinterest.com/aosta1031fdxmd/%E3%82%AE%E3%83%A3%E3%83%AB-%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88/" target="_blank">ギャル イラスト (JP 보드)</a>
+        </div>
+        <div class="platform-card-footer">🖌️ 다양한 화풍의 갸루 일러스트 참고</div>
+      </div>
+ 
+      <div class="platform-card">
+        <div class="platform-card-header">
+          <div class="platform-icon p-pinterest">✏️</div>
+          <div>
+            <h4>드로잉 · 포즈 레퍼런스</h4>
+            <p>Drawing & Pose Reference</p>
+          </div>
+        </div>
+        <div class="platform-card-body">
+          <a href="https://www.pinterest.com/ideas/gyaru-drawing/942902814151/" target="_blank">Gyaru Drawing 아이디어</a>
+          <a href="https://www.pinterest.com/ideas/gyaru-drawing-reference/912486746215/" target="_blank">Gyaru Drawing Reference 보드</a>
+          <a href="https://www.pinterest.com/ideas/gyaru-pose-reference-drawing/912783723279/" target="_blank">Gyaru Pose Reference Drawing</a>
+          <a href="https://www.pinterest.com/ideas/gyaru-art-reference/933842036351/" target="_blank">Gyaru Art Reference 모음</a>
+        </div>
+        <div class="platform-card-footer">🙆 포즈·앵글 참고에 최적</div>
+      </div>
+ 
+      <div class="platform-card">
+        <div class="platform-card-header">
+          <div class="platform-icon p-pinterest">👑</div>
+          <div>
+            <h4>시로갸루 전용</h4>
+            <p>Shiro Gyaru Focused</p>
+          </div>
+        </div>
+        <div class="platform-card-body">
+          <a href="https://www.pinterest.com/ideas/shiro-gyaru-style/920467156622/" target="_blank">Shiro Gyaru Style 아이디어 모음</a>
+          <a href="https://www.pinterest.com/ideas/gyaru-cartoon/908348212162/" target="_blank">Gyaru Cartoon (카툰 스타일)</a>
+          <a href="https://www.pinterest.com/ideas/anime-gyaru/934479845100/" target="_blank">Anime Gyaru 아이디어 모음</a>
+          <a href="https://www.pinterest.com/ideas/gyaru-teto-fanart/926563412583/" target="_blank">Gyaru Teto Fanart (카사네테토 갸루버전)</a>
+        </div>
+        <div class="platform-card-footer">⭐ 시로갸루 캐릭터화에 직결</div>
+      </div>
+ 
+      <div class="platform-card">
+        <div class="platform-card-header">
+          <div class="platform-icon p-pixiv">🇯🇵</div>
+          <div>
+            <h4>Pixiv — 일본 일러스트</h4>
+            <p>Japanese Artist Community</p>
+          </div>
+        </div>
+        <div class="platform-card-body">
+          <a href="https://dic.pixiv.net/a/%E3%82%AE%E3%83%A3%E3%83%AB%E7%B5%B5" target="_blank">ギャル絵 — 픽시브 백과사전</a>
+          <a href="https://www.pixivision.net/en/a/11079" target="_blank">ギャルピース 일러스트 특집 (pixivision)</a>
+          <a href="https://www.pixivision.net/en/a/6370" target="_blank">どこでも人気者 ギャル 일러스트 특집</a>
+          <a href="https://pixta.jp/tags/%E3%82%AE%E3%83%A3%E3%83%AB?search_type=2" target="_blank">ギャル 일러스트 소재 (PIXTA)</a>
+        </div>
+        <div class="platform-card-footer">🗾 일본 작가 화풍 참고에 최적</div>
+      </div>
+ 
+      <div class="platform-card">
+        <div class="platform-card-header">
+          <div class="platform-icon p-lemon8">🍋</div>
+          <div>
+            <h4>Lemon8 · 기타</h4>
+            <p>Tutorial & Tips</p>
+          </div>
+        </div>
+        <div class="platform-card-body">
+          <a href="https://www.lemon8-app.com/@itadoritos_/7460736204292522542?region=us" target="_blank">갸루 드로잉 팁 & 스타일 인스피레이션</a>
+          <a href="https://www.lemon8-app.com/sweeetie/7400476972889326086?region=us" target="_blank">Gyaru OC 아트 스타일 탐구</a>
+          <a href="https://characterdesignreferences.com/" target="_blank">Character Design References (CDR)</a>
+          <a href="https://picrew.me/ja/pickup/illustration-gal.html" target="_blank">ギャル 일러스트 Picrew 메이커</a>
+        </div>
+        <div class="platform-card-footer">💡 튜토리얼·팁 중심 콘텐츠</div>
+      </div>
+ 
+    </div>
+ 
+    <!-- ── 검색 태그 ── -->
+    <div class="card" style="margin-bottom:28px;">
+      <h3><span class="icon">🔍</span> 플랫폼별 추천 검색 태그</h3>
+      <p class="prose" style="margin:8px 0 4px;">Pinterest / Pixiv / TikTok 등에서 직접 검색할 때 쓰면 효과적인 키워드야.</p>
+ 
+      <p style="font-size:12px;font-weight:700;color:#be185d;margin:14px 0 8px;letter-spacing:1px;">영어 태그 (Pinterest·TikTok·Instagram)</p>
+      <div class="search-tag-grid">
+        <span class="search-tag pink">gyaru character design</span>
+        <span class="search-tag pink">shiro gyaru art</span>
+        <span class="search-tag pink">gyaru oc</span>
+        <span class="search-tag pink">gyaru illustration</span>
+        <span class="search-tag pink">gyaru fanart</span>
+        <span class="search-tag pink">anime gyaru</span>
+        <span class="search-tag pink">gyaru drawing reference</span>
+        <span class="search-tag pink">gyaru makeup illustration</span>
+        <span class="search-tag pink">gyaru pose reference</span>
+        <span class="search-tag pink">hime gyaru art</span>
+      </div>
+ 
+      <p style="font-size:12px;font-weight:700;color:#065f46;margin:16px 0 8px;letter-spacing:1px;">일본어 태그 (Pixiv·Twitter/X·픽스타)</p>
+      <div class="search-tag-grid">
+        <span class="search-tag jp">ギャル</span>
+        <span class="search-tag jp">ギャル絵</span>
+        <span class="search-tag jp">白ギャル</span>
+        <span class="search-tag jp">ギャルキャラ</span>
+        <span class="search-tag jp">ギャルイラスト</span>
+        <span class="search-tag jp">ギャルOC</span>
+        <span class="search-tag jp">キャラデザ ギャル</span>
+        <span class="search-tag jp">姫ギャル イラスト</span>
+        <span class="search-tag jp">令和ギャル イラスト</span>
+        <span class="search-tag jp">ギャルメイク 描き方</span>
+      </div>
+    </div>
+ 
+    <!-- ── 일러스트화 팁 ── -->
+    <div class="card" style="margin-bottom:0">
+      <h3><span class="icon">💡</span> 갸루를 일러스트로 표현할 때 핵심 포인트</h3>
+      <p class="prose" style="margin:8px 0 16px;">레퍼런스를 보면서 특히 주목해야 할 포인트들이야.</p>
+      <div class="illust-tips">
+        <div class="tip-card">
+          <div class="tip-num">Point 01 · Eyes</div>
+          <h4>눈이 전부다</h4>
+          <p>갸루 일러스트에서 눈은 가장 공을 들이는 파트야. 하단 아이라인을 두껍고 진하게, 워터라인은 밝게, 속눈썹은 풍성하게. 아이리스 크기를 크게 그려 써클렌즈 느낌을 주는 것도 포인트.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-num">Point 02 · Proportion</div>
+          <h4>머리:몸 비율</h4>
+          <p>갸루 캐릭터는 헤어 볼륨이 크기 때문에 머리가 상대적으로 커 보여. 헤어와 얼굴 특징을 강조하기 위해 두상을 약간 크게 잡는 것이 자연스럽게 느껴져.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-num">Point 03 · Hair Volume</div>
+          <h4>헤어 볼륨 표현</h4>
+          <p>웨이브나 컬을 그릴 때 빛이 닿는 방향을 의식해서 하이라이트를 넣으면 갸루 특유의 탱글탱글한 볼륨감이 살아나. 수지모리 기법처럼 층층이 흐르는 흐름선을 표현하는 게 핵심.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-num">Point 04 · Blush &amp; Glow</div>
+          <h4>블러셔·광택 표현</h4>
+          <p>볼 하이존에 넓게 핑크 블러셔, 피부에 광택감(윤기) 표현이 중요해. 시로갸루는 특히 피부 투명감이 포인트라서 광원에 따른 반사광을 의식하면 캐릭터가 확 살아나.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-num">Point 05 · Fashion Details</div>
+          <h4>소품·의상 디테일</h4>
+          <p>긴 네일, 데코덴 폰, 큼직한 귀걸이 같은 소품 하나가 캐릭터 정체성을 바로 알려줘. 의상에는 레이스·리본·프릴 같은 장식 요소를 과하다 싶을 정도로 넣어야 갸루답게 보여.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-num">Point 06 · Expression</div>
+          <h4>표정과 태도</h4>
+          <p>갸루 캐릭터는 표정 자체에서도 자신감이 묻어나야 해. 눈을 반쯤 감은 자신있는 표정, 도발적인 미소, 브이 포즈 같은 갸루 특유의 제스처가 캐릭터성을 완성해.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ══════════════════════════════════ -->
+  <!-- 8. 전체 레퍼런스 -->
+  <!-- ══════════════════════════════════ -->
+  <section id="refs">
+    <div class="section-title">
+      <div class="num">8</div>
+      <h2><span>All References</span>전체 레퍼런스 링크</h2>
+    </div>
+    <div class="divider"></div>
+ 
+    <div class="ref-grid">
+      <div class="ref-category">
+        <h4>갸루 역사·총론</h4>
+        <a href="https://kld-c.jp/blog/what-is-gal" target="_blank">갸루란 무엇인가 — 연대별 역사</a>
+        <a href="https://nendai-ryuukou.com/history/012.html" target="_blank">갸루 문화의 역사</a>
+        <a href="https://gyaru-109.fandom.com/wiki/Gyaru/History" target="_blank">갸루 히스토리 위키</a>
+        <a href="https://en.wikipedia.org/wiki/Gyaru" target="_blank">갸루 Wikipedia</a>
+        <a href="https://www.galrevo.com/history" target="_blank">Gal Revo — 갸루 역사</a>
+      </div>
+      <div class="ref-category">
+        <h4>코갸루 (コギャル)</h4>
+        <a href="https://galture.com/fashion/kogal.html" target="_blank">코갸루 제복 착장법</a>
+        <a href="https://galture.com/history/kogal-amurer.html" target="_blank">90년대 코갸루 & 아무라 붐</a>
+        <a href="https://qjweb.jp/feature/72436/" target="_blank">루즈삭스 재유행 분석</a>
+        <a href="https://reminder.top/471134508/" target="_blank">세기말 시부야와 갸루의 본질</a>
+      </div>
+      <div class="ref-category">
+        <h4>야만바/만바 (ヤマンバ)</h4>
+        <a href="https://galture.com/makeup/mamba.html" target="_blank">만바 메이크업 일러스트 포함</a>
+        <a href="https://galture.com/history/mamba.html" target="_blank">1998년 야만바 역사</a>
+        <a href="https://dic.pixiv.net/a/%E3%83%A4%E3%83%9E%E3%83%B3%E3%83%90" target="_blank">야만바 픽시브 백과사전</a>
+        <a href="https://artscape.jp/artword/5768/" target="_blank">가구로/야만바 미술용어사전</a>
+      </div>
+      <div class="ref-category">
+        <h4>히메갸루 (姫ギャル)</h4>
+        <a href="https://gyaru.online/blog/what-is-hime-gyaru/" target="_blank">히메갸루 완전 가이드 2026</a>
+        <a href="https://galture.com/fashion/himegal.html" target="_blank">히메갸루 패션 아이템</a>
+        <a href="https://j-fashion.fandom.com/wiki/Hime_Gyaru" target="_blank">히메갸루 패션 위키</a>
+        <a href="https://jp.pinterest.com/ga9362300116/%E5%A7%AB%E3%82%AE%E3%83%A3%E3%83%AB/" target="_blank">Pinterest 이미지 보드 (45장)</a>
+      </div>
+      <div class="ref-category">
+        <h4>오네갸루 (お姉ギャル)</h4>
+        <a href="https://kawaiivibe.com/blogs/kawaii/onee-gyaru-all-you-need-to-know" target="_blank">오네갸루 완전 가이드</a>
+        <a href="https://gyaru-109.fandom.com/wiki/Onee-Gyaru" target="_blank">오네갸루 갸루 위키</a>
+        <a href="https://www.pinterest.com/domricanstar/onee-gyaru/" target="_blank">오네갸루 Pinterest 보드</a>
+      </div>
+      <div class="ref-category">
+        <h4>시로갸루 메이크업</h4>
+        <a href="https://galture.com/makeup/ayu-gal.html" target="_blank">아유풍 메이크 일러스트 포함</a>
+        <a href="https://nicesails.com/blogs/post/what-is-gyaru-makeup" target="_blank">갸루 메이크업 완전 가이드</a>
+        <a href="https://www.pinterest.com/pin/shiro-gyaru-make-tutorial--65020788364189371/" target="_blank">시로갸루 튜토리얼 Pinterest</a>
+        <a href="https://www.tiktok.com/discover/shiro-gyaru-makeup" target="_blank">TikTok 시로갸루 메이크</a>
+      </div>
+      <div class="ref-category">
+        <h4>갸루오 (ギャル男)</h4>
+        <a href="https://j-fashion.fandom.com/wiki/Gyaruo" target="_blank">갸루오 패션 위키</a>
+        <a href="https://aesthetics.fandom.com/wiki/Gyaruo" target="_blank">갸루오 Aesthetics 위키</a>
+        <a href="https://en.wikipedia.org/wiki/Gyaruo" target="_blank">갸루오 Wikipedia</a>
+        <a href="https://blog.spacehey.com/entry?id=1770051" target="_blank">갸루오 101 크래시 코스</a>
+      </div>
+      <div class="ref-category">
+        <h4>레이와 갸루 / 최신 트렌드</h4>
+        <a href="https://galture.com/history/reiwa-gal.html" target="_blank">레이와 갸루의 정의와 특징</a>
+        <a href="https://galture.com/fashion/reiwa-gal.html" target="_blank">레이와 갸루 최신 아이템</a>
+        <a href="https://ananweb.jp/categories/entertainment/41889" target="_blank">2025년 평성 갸루 리바이벌</a>
+        <a href="https://www.belle.ac.jp/archives/column/17427" target="_blank">레이와 갸루 6가지 특징</a>
+      </div>
+    </div>
+  </section>
+ 
+</main>
+ 
+<footer>
+  <p>ギャル キャラクターデザイン 完全ガイド &nbsp;·&nbsp; <span>白ギャル</span> 特化版 &nbsp;·&nbsp; 2026</p>
+  <p style="margin-top:6px; font-size:10px; opacity:0.5;">✦ 本文は캐릭터 디자인 목적으로 정리된 자료입니다 ✦</p>
+</footer>
+ 
+</body>
+</html>
